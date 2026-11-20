@@ -1,0 +1,14 @@
+You are reviewing summaries of the reasoning strategy glm-5.3-flash used
+across 80 NBA play-by-play reasoning runs (same 20 questions under four
+timestamp representations: full, relative, remove, shuffle).
+
+Propose 5-8 mutually exclusive, collectively exhaustive categories that
+capture the distinct reasoning strategies you observe. Each category
+should have:
+
+- a short snake_case name
+  (e.g. "absolute_timestamp_anchoring", "score_delta_inference")
+- a one-sentence description of what the strategy looks like
+
+Prioritize categories that distinguish HOW the model uses (or ignores)
+temporal / ordering information, since that is the experimental variable.

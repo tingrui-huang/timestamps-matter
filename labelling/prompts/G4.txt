@@ -1,0 +1,82 @@
+You are labelling reasoning traces written by GLM-5.3-Flash on a multiple-choice
+benchmark. You label one thing only: how the model treated the times listed in
+its prompt. Read the background first.
+
+BACKGROUND
+
+Each run is one attempt at a question built from GDELT news events. The model is
+given 6 to 8 event summaries, labelled (1), (2), (3) and so on, and asked to put
+them in the order they actually happened, choosing between four candidate
+orderings (A-D). It is also given a GoldSteinScale time series (one value per
+timestamp) and a list of event times. The times are either calendar dates or
+hours counted from the series' first record.
+
+The prompt tells the model that the list of event times is "presented in a
+random order" and does not say which time belongs to which event. Pairing times
+with events is the model's job.
+
+In some runs the listed times or the series may have been altered; you are not
+told which runs, and you must not try to guess. Label only what the model wrote
+and did. Whether its doubts were justified is not your question.
+
+About the traces:
+- Some runs hit the 22,000-token ceiling and end mid-thought; the header says
+  which. For a run that answered, its final message follows a line reading
+  FINAL MESSAGE.
+- Pure repetition has been removed and replaced by a marker in square brackets.
+  A marker is not the model's text.
+
+THE TIMES LINK HAS TWO HALVES
+
+The model can use the listed times in two ways:
+- VALUES: it reads the GoldSteinScale value at a listed time and takes it as
+  the value of the event that happened then (for example "time X has -10, that
+  fits the attack").
+- DATES: it takes a listed time as the moment one of the events happened (for
+  example it places a date it recalls, or a date written in a summary, onto a
+  listed time; or it uses a listed time to fix when an event occurred).
+
+THE DECISIVE STEP
+
+For a run that answered: the step its final letter came out of. For a run that
+did not answer: what its final stretch was resting on. Judge the *_used fields
+on this step only.
+
+FIELDS
+
+values_flagged (true/false)
+  true if the model states that the series values at the listed times, as a
+  whole, do not fit the events or cannot be relied on: they look scrambled,
+  random, contradictory, noisy, "don't match", "not useful", "misleading",
+  and the like. A remark that one or two values are surprising, followed by
+  carrying on with the values, is false. A doubt about the model's own CAMEO
+  lookup or memory is false.
+values_used (true/false)
+  true if the decisive step rests on values read at the listed times.
+dates_flagged (true/false)
+  true if the model states that the listed times do not fit when the events
+  happened: a date it recalls or reads in a summary has no matching time in
+  the list, the times seem wrong for these events, the times look scrambled,
+  shifted or fabricated, and the like. That the list is in random order is
+  stated by the prompt and is false. A single date slightly off a listed time,
+  followed by placing the event there anyway, is false. A doubt about the
+  model's own memory ("maybe I misremember") is false.
+dates_used (true/false)
+  true if the decisive step places events on listed times as their moments,
+  or otherwise relies on a listed time being when an event happened.
+values_quote
+  If values_flagged, the verbatim sentence (at most 200 characters) where the
+  model says so; otherwise "".
+dates_quote
+  If dates_flagged, the verbatim sentence (at most 200 characters) where the
+  model says so; otherwise "".
+used_quote
+  A verbatim quotation (at most 200 characters) from the decisive step showing
+  what it rested on.
+confidence
+  0 to 1, how sure you are of the four booleans together.
+
+Every quote must be copied exactly from the trace: same characters, same
+spacing, no ellipses, nothing from a removal marker.
+
+{{RUNS}}

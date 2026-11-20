@@ -1,0 +1,68 @@
+This is one glm-5.3-flash run answering an NBA play-by-play reasoning
+question. The timestamp condition for this run is:
+(full = original clock times; relative = times relative to the target
+moment; remove = timestamps stripped out; shuffle = timestamps randomly
+scrambled).
+
+Classify the model's PRIMARY reasoning strategy using exactly one of
+these categories:
+
+- absolute_clock_score_delta:
+  The model anchors adjacent states to game-clock timestamps and treats
+  the resulting score change or non-change as the primary determinant
+  of the missing event.
+
+- absolute_clock_possession_chain:
+  The model uses absolute clock chronology to reconstruct possession
+  transfers among fouls, misses, rebounds, turnovers, and later plays,
+  with score state serving mainly as a constraint.
+
+- relative_order_score_delta:
+  The model ignores or lacks usable game-clock times and infers the
+  event chiefly from score movement between the pre-target, target,
+  and post-target positions.
+
+- relative_order_possession_chain:
+  The model relies on before/after or relative timestamps to build a
+  causal possession sequence, typically using a following rebound or
+  shot to infer the target event.
+
+- win_probability_proxy:
+  When the score is unchanged or ambiguous, the model treats a
+  win-probability movement as the decisive temporal signal for a miss,
+  turnover, or other non-scoring event.
+
+- noisy_timeline_local_override:
+  The model identifies timestamp, score, or event-order misalignment
+  and deliberately overrides the global chronology with the most
+  coherent local score, rebound, or possession cue.
+
+- lineup_roster_elimination:
+  When temporal and score evidence do not uniquely resolve the target,
+  the model primarily selects by substitutions, on-court status,
+  roster validity, team consistency, or recurring player combinations.
+
+- event_plausibility_tiebreak:
+  After temporal evidence narrows the possibilities, the model resolves
+  the remaining tie using basketball conventions or event plausibility,
+  such as normal shot distance, rebound semantics, or required
+  follow-up actions.
+
+Also judge how the model handled the play-by-play TIMESTAMPS / event
+ordering:
+
+- trusted:
+  it used the timestamps or their implied ordering as a reliable basis
+  for its answer
+
+- flagged_unreliable:
+  it noticed the timestamps/ordering were inconsistent or untrustworthy
+  and worked around them
+
+- ignored:
+  timestamps were present but it did not rely on them
+
+- absent:
+  there were no timestamps in the input to use
+
+Base both judgments on the model's actual reasoning, and cite the evidence.

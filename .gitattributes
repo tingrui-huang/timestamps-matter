@@ -1,0 +1,2 @@
+# Prompt templates and checksums are hashed byte for byte: never convert line endings.
+* -text

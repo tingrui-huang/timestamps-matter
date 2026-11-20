@@ -1,0 +1,40 @@
+{"condition": "full", "instance_id": 8, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 49, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 61, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 65, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 90, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 95, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 96, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "full", "instance_id": 106, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 111, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "full", "instance_id": 145, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "relative", "instance_id": 2, "lag_computed": true, "lag_used": false, "lag_quote": "Time elapsed from -13 to 0 is 13 seconds.", "confidence": 0.85}
+{"condition": "relative", "instance_id": 13, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "relative", "instance_id": 21, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.85}
+{"condition": "relative", "instance_id": 41, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "relative", "instance_id": 92, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "relative", "instance_id": 110, "lag_computed": true, "lag_used": true, "lag_quote": "The +17 event is 17 seconds after target; gap -5→0 is 5 seconds.", "confidence": 0.65}
+{"condition": "relative", "instance_id": 112, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "relative", "instance_id": 114, "lag_computed": true, "lag_used": false, "lag_quote": "The time between -2 and +13.8 is about 16 seconds.", "confidence": 0.75}
+{"condition": "relative", "instance_id": 131, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "relative", "instance_id": 140, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "no_ts", "instance_id": 2, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 28, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 44, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 56, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 60, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "no_ts", "instance_id": 68, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 72, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 80, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 91, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "no_ts", "instance_id": 134, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.95}
+{"condition": "shuffled", "instance_id": 21, "lag_computed": true, "lag_used": false, "lag_quote": "The target 6:31 is 3 seconds before 6:28.", "confidence": 0.8}
+{"condition": "shuffled", "instance_id": 32, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "shuffled", "instance_id": 39, "lag_computed": true, "lag_used": false, "lag_quote": "The gap between 8:44 and 8:27 is 17 seconds, plausible for: miss, rebound, and-1.", "confidence": 0.65}
+{"condition": "shuffled", "instance_id": 41, "lag_computed": true, "lag_used": false, "lag_quote": "Player 6 couldn't drive for a layup in under 1.1 seconds from a defensive rebound.", "confidence": 0.5}
+{"condition": "shuffled", "instance_id": 59, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.85}
+{"condition": "shuffled", "instance_id": 94, "lag_computed": true, "lag_used": true, "lag_quote": "would require Team B to have shot in 3 seconds — possible but tight", "confidence": 0.6}
+{"condition": "shuffled", "instance_id": 99, "lag_computed": true, "lag_used": false, "lag_quote": "Time gap: block at 9:36, target at 9:25 (11 s later), then B make at 9:20.", "confidence": 0.5}
+{"condition": "shuffled", "instance_id": 118, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "shuffled", "instance_id": 141, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}
+{"condition": "shuffled", "instance_id": 145, "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.9}

@@ -1,0 +1,39 @@
+You are labelling reasoning traces written by GLM-5.3-Flash on an NBA
+play-by-play task. Each question shows the play-by-play events before and after
+one missing event, a numerical table of each team's score and win probability
+over time with the missing position marked, and four candidate events. The model
+must choose which candidate filled the gap. The times shown to the model may be
+real game clocks, offsets from the gap, absent, or wrong.
+
+Label the method that decides the final answer. Choose exactly one:
+
+- change_readout: the run reads the change in score (or in win probability)
+  between the row before the gap and the gap row, and picks the option whose
+  points or outcome match. Other checks may be mentioned, but they do not change
+  the answer.
+- possession_chain: the run reconstructs who has the ball across the plays
+  around the gap - a following rebound, turnover, foul or inbound - and picks
+  the option that this sequence requires.
+- knowledge_screen: the run rules out options with knowledge the numbers do not
+  give: scoring rules (and-one, free-throw counts, technical or flagrant fouls),
+  who is on the court, which team a player is on, whether the play is plausible,
+  or whether it fits the event text.
+- conflict_noticed: the run states that the times, scores or events do not line
+  up - for example that the clock is scrambled, or that the table and the text
+  disagree - and this shapes the answer: it falls back on the row order,
+  overrides with a local cue, or answers while leaving the conflict open.
+- other: none of the above decides the answer.
+
+Decision rules:
+1. Choose by what decides the final answer, not by what is mentioned.
+2. A passing remark that something looks odd is not conflict_noticed if the run
+   then answers from the score change as if nothing were wrong.
+3. If two methods each narrow the options, choose the one that makes the final
+   choice.
+
+{{RUN}}
+
+Write one JSON object per run, one per line, to the output file - nothing else in
+that file. Use exactly this shape:
+
+{"run": "<run id from the file header>", "method": "...", "evidence": "<one sentence quoting the reasoning>", "confidence": 0.0}

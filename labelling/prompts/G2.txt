@@ -1,0 +1,44 @@
+Propose between five and nine categories of DECISIVE METHOD that together cover
+these runs.
+
+WHAT THEY ARE FOR
+
+Every one of 612 runs will be assigned to exactly one category. The result is a
+table of method by condition (FULL, SHUFFLED, RELATIVE, NO_TS), reported
+separately for runs that answered and runs that did not. Its question is how
+the way the model decides changes when the timestamps are deranged, reduced to
+indices, or removed.
+
+REQUIREMENTS
+
+- Mutually exclusive and jointly exhaustive: a reader holding one run must be
+  able to put it in exactly one category. Where a run combines methods, the
+  category is the one the choice (or the final stretch) actually rests on; say
+  in each description how to decide that against its nearest neighbour.
+- About method, not outcome: what information the decision rests on and how it
+  turns that into a choice among A-D. Not whether it was right, and not the
+  news content.
+- Usable for both kinds of run: each category must be assignable to a run that
+  answered (the method its answer came from) and to one that did not (the
+  method it was pursuing when cut off).
+- Phrase categories around what the model does with whichever temporal marker
+  it has where you can, so the same category can occur in several conditions.
+  Where a method is only possible in some conditions - it needs calendar dates,
+  say - keep it if it is real, but say which conditions it can occur in, so
+  that a zero elsewhere is read as impossible rather than avoided.
+- Using outside knowledge of real-world dates, or reverse-mapping series
+  values through a remembered CAMEO table, are methods like any other here and
+  may be categories in their own right if runs decide on them.
+- Include a category for runs that end by falling back to a guess or an
+  arbitrary pick if such runs exist; do not include a catch-all "other".
+- No category should hold nearly every run. If most runs share one broad
+  method, split it by what distinguishes them.
+
+For each category give:
+- name: short, snake_case
+- description: what a run in it does, concretely enough that two readers would
+  assign the same run the same way
+- decision_rule: one sentence a reader applies to a run to decide membership
+- nearest_neighbour: the category it is most easily confused with, and how to
+  tell them apart
+- possible_in: the conditions in which this method can occur at all

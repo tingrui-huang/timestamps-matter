@@ -1,0 +1,27 @@
+Write a short account of this run's DECISIVE METHOD, in two labelled parts.
+
+METHOD: the single line of reasoning that decided the run.
+
+  If the run answered: find the step the final letter actually came out of.
+  Traces often try several approaches and abandon most of them; name only the
+  one that produced the choice, even if it appears late or briefly. Say
+  concretely what information it used (which part of the prompt, or what
+  outside the prompt) and how that information was turned into a choice among
+  A-D - for example by fixing some events' positions and eliminating options,
+  by matching something to the series values, or by ordering events on some
+  other basis.
+
+  If the run did not answer: say so in the first clause. Then name the method
+  it was pursuing in its final stretch, in the same concrete terms, and what it
+  was still trying to resolve when it was cut off. Do not guess which letter it
+  would have chosen.
+
+OTHERS: in one sentence, the main approaches the trace tried and dropped before
+or around the decisive one. These are context only.
+
+Describe what the model did, not whether it was right. You have not been told
+whether this run was correct and should not try to work it out. Name the
+temporal material each step used - calendar dates, the deranged dates, relative
+indices, bare series positions, the series values, or nothing temporal - since
+the conditions differ in which exist. Keep the account under 130 words and cite
+the parts of the trace you describe, especially the decisive step.

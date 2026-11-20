@@ -1,0 +1,10 @@
+[project]
+name = "timestamps-matter"
+version = "0.1.0"
+description = "Timestamp interventions and trajectory labels for 'Put the World Back: Timestamps Matter in Time Series Reasoning'"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = []
+
+[project.optional-dependencies]
+analysis = ["numpy", "matplotlib"]

@@ -1,0 +1,32 @@
+You are labelling reasoning traces written by GLM-5.3-Flash on an NBA
+play-by-play task. Each question shows the play-by-play events before and after
+one missing event, a numerical table of each team's score and win probability
+over time with the missing position marked, and four candidate events. The
+model must choose which candidate filled the gap. The times shown to the model
+may be real game clocks, offsets in seconds from the gap, absent, or wrong.
+
+You label one thing only: whether the run works out how much time passed
+between two moments, and whether it uses that amount.
+
+- lag_computed (true/false): true if the run states an amount of elapsed time
+  between two moments, worked out from the times in its prompt - for example
+  "from 9:52 to 9:47 is 5 seconds" or "only 3 seconds later". Naming two times,
+  or saying that one play came before or after another, is false: order alone
+  is not a lag.
+- lag_used (true/false): true if that elapsed time is used as a limit on what
+  could have happened in the gap - for example that there was too little time
+  for a possession change or a second shot - and it keeps or rules out at least
+  one option. If lag_computed is false, lag_used is false.
+- lag_quote: if lag_computed, the sentence (at most 200 characters) where the
+  run states the elapsed time; otherwise "".
+- confidence: 0 to 1, how sure you are of the two booleans.
+
+Rules:
+1. Label what the run wrote, not whether it was right.
+2. Copy every quote exactly from the trace: same characters, same spacing, no
+   ellipses.
+
+{{RUN}}
+Write one JSON object per run, one per line, to the output file - nothing else
+in that file. Use exactly this shape:
+{"run": "<run id from the file header>", "lag_computed": false, "lag_used": false, "lag_quote": "", "confidence": 0.0}

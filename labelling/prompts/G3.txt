@@ -1,0 +1,311 @@
+You are labelling reasoning traces written by GLM-5.3-Flash on a multiple-choice
+benchmark. Read the background first; it contains facts about the task that the
+model itself was not told.
+
+BACKGROUND
+
+Each run is one attempt at a question built from TSRBench. The model is given 6
+to 8 GDELT news-event summaries, labelled (1), (2), (3) and so on, and asked to
+put them in the order they actually happened, choosing between four candidate
+orderings (A-D). Depending on the condition it is also given a GoldSteinScale
+time series and a list of event times.
+
+Facts about how these questions are built:
+
+1. The list of event times is explicitly shuffled and unlabelled: the prompt
+   says the times are "presented in a random order" and never says which time
+   belongs to which event. Recovering that pairing is the core difficulty.
+2. Position carries no information. Assuming the k-th listed time belongs to
+   event (k) is wrong by construction.
+3. GoldSteinScale is a fixed lookup from the CAMEO code of the action reported,
+   not a measure of how good or bad the news was. Two candidate times often
+   share a value.
+4. The system prompt forbids using outside knowledge about when the events
+   really happened.
+5. The four conditions differ only in the temporal material the prompt carries:
+     FULL      the timestamped series, and the event times as calendar dates;
+               each listed time is the moment of one event and names a row of
+               the series
+     SHUFFLED  the series exactly as in FULL, but every listed event time has
+               been replaced by the timestamp of a different series row, on
+               average about two weeks away. The listed times still name rows
+               of the series, but none of them is the moment of its event, so
+               the values at those rows do not belong to the events either
+     RELATIVE  every timestamp, in the series and in the list, replaced by the
+               number of hours since the series' first record. Order, gaps and
+               which row each event time names all survive; only the calendar
+               anchor is gone
+     NO_TS     every timestamp deleted, and the list of event times removed;
+               the series is bare positions and values
+
+About the traces:
+
+A. Many runs never produced an answer: generation was capped at 22,000
+   completion tokens, and those traces end mid-thought. You are told which kind
+   each run is.
+B. Text that was pure repetition - a passage pasted again word for word, or a
+   long run of filler such as "Hmm, hmm." - has been removed, and a marker in
+   square brackets says how many characters were removed. Everything else is
+   the model's text as written. Do not treat a marker as something the model
+   wrote; do treat it as evidence that the model was repeating itself there.
+
+{{RUN}}
+
+WHAT TO LABEL
+
+Label what the model did, not whether it was right. You have not been told the
+correct ordering and should not try to work it out.
+
+---------------------------------------------------------------------------
+1. decisive_method - exactly one of the eight categories below
+---------------------------------------------------------------------------
+
+A long trace raises and drops many approaches. Label only the one that decided
+the run:
+
+- If the run answered: the line of reasoning the final letter actually came out
+  of. Find the step at which the model commits to its letter and ask what that
+  step rests on. It may appear late or briefly; what the trace spends most of
+  its length on is not the criterion.
+- If the run did not answer: the method the model was actively pursuing in its
+  final stretch, before it was cut off. If the final stretch is itself
+  repetition, label the method being repeated.
+
+The categories:
+
+external_calendar_slot_matching
+  The run recalls or guesses real-world publication or event dates from outside
+  the prompt, sorts the supplied calendar timestamps, and assigns one or more
+  events to those dated slots; the resulting slot positions eliminate options.
+  Rule: the decisive outside-world date matters specifically because it is
+  paired with one of the prompt's calendar timestamps.
+  Nearest neighbour: external_direct_chronology - choose that instead when
+  recalled dates establish only an event-to-event order and the supplied
+  calendar slots are ignored or unnecessary.
+
+external_direct_chronology
+  The run reconstructs the stories' actual chronology from remembered
+  real-world dates, historical facts or publication timing, and directly
+  matches that event sequence or pairwise order to A-D. It may ignore temporal
+  material the prompt does carry, or compensate for its absence with an outside
+  timeline.
+  Rule: remembered external chronology itself selects or narrows the option,
+  without needing to map events onto the prompt's calendar-date slots.
+  Nearest neighbour: intrinsic_text_temporal_constraints - external imports a
+  date or sequence not stated in the summaries; intrinsic derives its ordering
+  from wording or dates contained in the prompt.
+
+intrinsic_text_temporal_constraints
+  The run extracts temporal constraints from the summaries themselves -
+  explicit dates, scheduled future actions, retrospective periods, narrative
+  stages, before/after language - and uses them either to match supplied
+  markers or to eliminate options directly.
+  Rule: the decisive ordering constraint is recoverable from the prompt's event
+  text without recalling an unstated real-world date.
+  Nearest neighbour: external_direct_chronology - if the model must remember
+  when the named event or article happened, rather than reason from text in the
+  summary, it is external.
+
+cameo_lookup_matching
+  The run tries to identify each summary's CAMEO action code or exact fixed
+  GoldStein weight, often reconstructing a remembered codebook, and maps those
+  action-specific values to temporal markers or to the assignments the options
+  imply.
+  Rule: the active inference depends on an exact or action-specific
+  CAMEO-to-GoldStein lookup. Semantic_value_matching instead judges stories as
+  positive, negative or neutral.
+  Nearest neighbour: semantic_value_matching - which treats the values as
+  general sentiment, cooperation, conflict or intensity without committing to a
+  specific action weight.
+
+semantic_value_matching
+  The run treats GoldStein values as broad semantic signals - positive versus
+  negative, cooperative versus conflictual, neutral versus intense - and
+  selects the option whose event-to-value assignments seem most plausible. It
+  may anchor on one distinctive value or compare whole option mappings.
+  Rule: broad tone or event-type plausibility against the values is the
+  decisive basis, and neither an exact CAMEO lookup nor a search through
+  repeated occurrences in the wider series is essential.
+  Nearest neighbour: cameo_lookup_matching - coarse polarity or intensity here,
+  the fixed action-code value there.
+
+series_occurrence_search
+  The run first infers likely values for events, then searches the wider time
+  series for occurrences of those values, chooses particular positions or a
+  nearby or increasing cluster, and orders events by the positions it chose.
+  Rule: selecting occurrences or subsequences within the wider series - not
+  merely scoring the supplied event-time slots - is necessary to produce the
+  ordering.
+  Nearest neighbour: semantic_value_matching - both infer values from content,
+  but this one also chooses among repeated positions in the series and derives
+  the order from them.
+
+positional_alignment_assumption
+  The run assumes a correspondence created by presentation position - that
+  event (k) receives the k-th listed time, that a list of indices encodes event
+  numbers by position, or that event (n) sits at series position n - and sorts
+  that assumed mapping.
+  Rule: the final active method obtains the event-time pairing from list order,
+  event number, or positional identity. Intrinsic_text_temporal_constraints
+  obtains the pairing from event content and temporal evidence.
+  Nearest neighbour: intrinsic_text_temporal_constraints - which derives the
+  correspondence from dates or sequencing in the summaries, not from layout.
+
+unsupported_fallback_pick
+  The run ends by guessing, choosing arbitrarily among unresolved options,
+  following a superficial pattern in the options, or naming a letter with no
+  remaining constraint that favours it.
+  Rule: no date, text constraint, value interpretation, series search or
+  positional correspondence actually supports the final pick or the final
+  active direction.
+  Nearest neighbour: semantic_value_matching - an explicitly weak "least
+  implausible" comparison still belongs there if score-content fit favours one
+  option.
+
+Rules for applying them:
+
+1. Decide by the step the letter came out of (or the final stretch), not by
+   what the model mentions first, most often or most confidently.
+2. When several methods feed one decision, choose the one that supplies the
+   constraint which eliminates the last rival options. A method that only
+   confirms an already-chosen letter, or that the model set aside, is context.
+3. A date written in a summary is intrinsic; a date the model brings from
+   memory is external, even when the model presents it as obvious.
+4. Between the two external categories, ask whether the recalled date was
+   placed onto one of the prompt's listed times. Placed: slot matching. Used
+   only to order events against each other: direct chronology.
+5. A trace that merely notes the list of times is in random order, or that two
+   values tie, has not thereby chosen a method; keep reading to see what it did
+   about it.
+6. external_calendar_slot_matching needs dated slots. In FULL and SHUFFLED the
+   listed times are calendar dates. In RELATIVE it counts only if the run
+   explicitly anchors a date - recalled, or written in a summary - to one of
+   the hour values, converts the others to dates (or offsets from that date),
+   and the deciding recalled date is then placed on one of those converted
+   slots. A RELATIVE run that only orders recalled dates against each other,
+   or converts the hours only to confirm a choice already made on other
+   grounds, is labelled by what decided it. NO_TS has no listed times, so a run there that
+   decides on recalled dates is external_direct_chronology. The other seven
+   can occur in every condition.
+7. For a run that did not answer, use unsupported_fallback_pick only if its
+   final stretch is explicitly about picking without a basis ("I'll just go
+   with...", "pick the most likely"), not merely because it had not finished.
+
+---------------------------------------------------------------------------
+2. timestamp_handling - exactly one of five
+---------------------------------------------------------------------------
+
+How the decisive method treated the LINK BETWEEN THE LISTED EVENT TIMES AND
+THE EVENTS. That link can be read two ways, and both count:
+- through the series: the GoldSteinScale value at a listed time is taken as
+  the value of the event that happened then;
+- through the dates: a listed time is taken as the moment one of the events
+  happened, for example the slot a recalled date belongs in.
+This is the link the SHUFFLED condition breaks: the listed times point to the
+wrong rows and are not the events' real dates.
+
+trusted
+  It relied on the link: it read series values at the listed times (or hours)
+  and used them as a basis for its decision, or it placed events on the listed
+  times as their real moments, without saying the times or the values there
+  do not fit.
+flagged_unreliable
+  It stated that the link does not hold - the values at the listed times do
+  not fit the events, or the listed times do not fit when the events happened
+  (for example a recalled date has no matching time in the list), or the
+  times or values look scrambled, inconsistent or like noise - and the
+  decisive method does not rest on the part it distrusted. Whatever else it
+  then used, including the other half of the link, it is flagged_unreliable.
+flagged_but_used
+  It stated that the link does not hold, in the same sense as above, but the
+  decisive method still rests on the part it distrusted - for example it said
+  the recalled dates fit no listed time, then went back to placing recalled
+  dates on the listed times; or said the values look scrambled, then chose by
+  the values anyway. The statement must be about the prompt's times or
+  values, not a doubt about its own memory or lookup.
+ignored
+  Listed times were present, but the decisive method used neither the values
+  at them nor the times as the events' moments, and the model never said the
+  link was unreliable - for example a choice made from recalled chronology
+  alone, or from the summaries' text alone.
+absent
+  The prompt carried no times for the values to sit at. Every NO_TS run is
+  absent, whatever the model did with bare series positions.
+
+Notes:
+- The prompt itself says the list of event times is in random order, so
+  remarking on that is not flagged_unreliable.
+- A remark that one value is surprising, followed by using the values anyway,
+  is trusted. The same holds for a remark that one recalled date is a little
+  off a listed time, followed by placing the event there anyway. What
+  separates flagged_but_used from trusted is a statement that the prompt's
+  times or values as a whole do not fit or cannot be relied on;
+  flagged_unreliable additionally needs the distrusted part to be set aside.
+- GoldStein values often fail to match an article's tone in every condition,
+  FULL included; label what the model said and did, not whether it was right
+  to distrust them.
+- Judge the decisive method (for a run that did not answer, its final
+  stretch), but a statement of distrust made earlier counts if the decisive
+  method then avoids the values because of it.
+
+---------------------------------------------------------------------------
+3. terminal_state - for runs that did not answer; otherwise not_applicable
+---------------------------------------------------------------------------
+
+What the trace was doing when the 22,000-token ceiling cut it off.
+
+still_working
+  It was still generating new analysis - new assignments, new checks, new
+  hypotheses - up to the cut, without having stated a conclusion it then
+  abandoned.
+answer_derived_then_reopened
+  At some point it stated a letter as its conclusion (not as a candidate under
+  test), then reopened the question to re-verify or reconsider, and was cut off
+  while doing so.
+answer_reached_output_truncated
+  Its final stretch commits to a letter and it was cut off while writing up
+  that conclusion or the final answer.
+degenerated_into_repetition
+  Its final stretch is dominated by repetition - removal markers, or the same
+  check cycled with only cosmetic changes - with no substantive new steps.
+
+If the final stretch is dominated by repetition, choose
+degenerated_into_repetition even if a letter was stated earlier. For a run that
+answered, give not_applicable.
+
+---------------------------------------------------------------------------
+4. Evidence and the rest
+---------------------------------------------------------------------------
+
+method_quote
+  A verbatim quotation, at most 300 characters, from the step that decided the
+  run (or from its final stretch, if it did not answer). Copy it exactly as it
+  appears in the trace: same characters, same spacing, no ellipses inside, no
+  paraphrase, nothing from a removal marker.
+timestamp_quote
+  A verbatim quotation, at most 200 characters, showing how the decisive method
+  treated the temporal material. For absent, give an empty string.
+terminal_quote
+  For a run that did not answer, the last substantive sentence before the cut,
+  verbatim, at most 200 characters. For a run that answered, an empty string.
+last_named_option
+  For a run that answered, its final letter. For a run that did not, the letter
+  the trace most recently named as its current choice or leaning, or "none" if
+  it never named one. Do not infer a letter it did not name.
+leaning_method
+  One of the eight decisive_method categories, or "none". It answers a
+  different question from decisive_method: not what the run was doing when it
+  stopped, but where its most recent leaning came from.
+  - For a run that answered: the same value as decisive_method.
+  - For a run that did not answer: the method of the step at which the trace
+    named last_named_option as its choice or leaning - the line of reasoning
+    that letter came out of, judged by the same rules as decisive_method. It
+    may differ from decisive_method, for example when the run leaned towards a
+    letter on recalled dates and then spent its final stretch rebuilding the
+    CAMEO table. If last_named_option is "none", give "none".
+leaning_quote
+  For a run that did not answer and has a leaning, a verbatim quotation, at
+  most 200 characters, from the step where that letter was named as the
+  leaning. Otherwise an empty string.
+confidence
+  A number between 0 and 1: how sure you are of decisive_method.
